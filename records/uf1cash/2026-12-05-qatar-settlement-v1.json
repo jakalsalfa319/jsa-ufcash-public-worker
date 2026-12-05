@@ -1,0 +1,23 @@
+{
+  "schema": "UF1CASH_RETROSPECTIVE_SETTLEMENT_V1",
+  "settlementId": "qatar-2026-11-21-teixeira-v1",
+  "recordedOnDate": "2026-12-05",
+  "eventId": "ufc-qatar-2026-11-21",
+  "selection": "Tallison Teixeira",
+  "result": "WIN",
+  "method": "UNANIMOUS_DECISION",
+  "originalStakeZAR": "500.00",
+  "decimalOdds": "2.65",
+  "grossCreditZAR": "1325.00",
+  "priorAvailableZAR": "3071.74",
+  "settledAvailableZAR": "4396.74",
+  "classification": "USER_AUTHORIZED_RETROSPECTIVE_PAPER_SETTLEMENT",
+  "supportingSources": [
+    "https://www.ufc.com/news/ufc-qatar-prelim-results-prochazka-vs-stirling",
+    "https://www.ufc.com/athlete/shamil-gaziev",
+    "https://www.mmafighting.com/ufc/522605/ufc-qatar-results-prochazka-vs-stirling"
+  ],
+  "conflictingSource": "https://www.ufc.com/news/ufc-qatar-official-scorecards-prochazka-vs-stirling",
+  "reviewNote": "Official prelim results and opponent fighter history corroborate independent reporting; conflicting scorecard text retained. No UFCStats bout-detail verification or authenticated pre-event ticket.",
+  "realFundsZAR": "0.00"
+}
