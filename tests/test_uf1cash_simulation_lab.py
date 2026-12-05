@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def fixture():
     return (
         json.loads((ROOT/"research/uf1cash-synthetic-risk-scenarios-v1.json").read_text()),
-        json.loads((ROOT/"public/uf1cash-status.json").read_text()),
+        json.loads((ROOT/"records/uf1cash/status-snapshot-v2-pending.json").read_text()),
         json.loads((ROOT/"records/uf1cash/challenge-policy-v3.json").read_text())
     )
 def only(scenario):
