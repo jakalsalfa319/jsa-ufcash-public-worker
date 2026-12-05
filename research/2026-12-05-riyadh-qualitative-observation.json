@@ -1,0 +1,35 @@
+{
+  "schema": "UF1CASH_QUALITATIVE_RESEARCH_OBSERVATION_V1",
+  "date": "2026-12-05",
+  "sourceCheckAtUTC": "2026-12-05T14:22:48Z",
+  "publicationTimeIndependentlyVerified": false,
+  "event": "UFC Saudi Arabia",
+  "eventCardStartsUTC": "2026-12-05T15:00:00Z",
+  "mainCardStartsUTC": "2026-12-05T18:00:00Z",
+  "sources": [
+    "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+    "https://www.ufc.com/news/official-weigh-in-results-ufc-saudi-arabia-adesanya-kopylov",
+    "https://www.sherdog.com/news/articles/How-to-watch-UFC-Saudi-Arabia-Live-stream-start-time-full-fight-card-203858"
+  ],
+  "observations": [
+    {
+      "matchup": "Ian Machado Garry vs Yaroslav Amosov",
+      "qualitativeForecast": "Ian Machado Garry",
+      "risk": "Amosov's grappling and recent finishes"
+    },
+    {
+      "matchup": "Israel Adesanya vs Roman Kopylov",
+      "qualitativeForecast": "Israel Adesanya",
+      "risk": "Recent losing streak and changed opponent"
+    }
+  ],
+  "modelProbabilities": null,
+  "verifiedExecutableQuotes": null,
+  "classification": "UNQUALIFIED_RESEARCH_ONLY",
+  "walletAvailableZAR": "3071.74",
+  "virtualStakeZAR": "0.00",
+  "realStakeZAR": "0.00",
+  "walletMutated": false,
+  "disputedHistoricalCredit": "EXCLUDED_PENDING_RECONCILIATION",
+  "notes": "Qualitative predictions repeated from prior conversation; not frozen model output, authenticated forward forecasts or tickets. Source check time is not proof of publication time."
+}
