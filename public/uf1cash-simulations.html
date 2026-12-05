@@ -36,15 +36,15 @@ caption,small{color:var(--muted)}.tag{padding:4px 9px;border:1px solid #2b5955;c
 <div class="range"><div class="rangehead"><label for="rounds">Maximum sequential rounds</label><strong id="roundsval">6</strong></div><input type="range" id="rounds" min="1" max="12" step="1" value="6"></div>
 <div class="rule">100% of the available fictional balance is staked on every simulated round. A loss takes it to R0; a win returns stake × odds. Reaching R25,000 ends the simulation for user review.</div>
 <button id="run" type="button">Run 20,000 simulations</button>
-<p class="tiny">Default assumptions are imaginary. The current working R3,071.74 includes an explicitly user-adopted retrospective example; it is not verified real profit.</p>
+<p class="tiny">Default assumptions are imaginary. The current working R4,396.74 includes an explicitly user-adopted retrospective example; it is not verified real profit.</p>
 </section>
 <section class="card">
 <h2>Virtual challenge configuration</h2>
 <div class="output" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-<div class="metric"><span>Working virtual wallet</span><strong class="teal">R3,071.74</strong></div>
+<div class="metric"><span>Working virtual wallet</span><strong class="teal">R4,396.74</strong></div>
 <div class="metric"><span>Target virtual wallet</span><strong>R25,000</strong></div>
 </div>
-<div class="rule">Separate historical disputed stake: R500 locked and excluded. No deposits, real wagering or top-ups. The 50% UFC / 12.5% each F1, rugby, horse racing and cricket figures are development priorities, not mandatory stake ratios.</div>
+<div class="rule">Historical disputed leg reconciled; no locked stake remains. No deposits, real wagering or top-ups. The 50% UFC / 12.5% each F1, rugby, horse racing and cricket figures are development priorities, not mandatory stake ratios.</div>
 <h2 style="margin-top:22px">How to use these results</h2>
 <p class="tiny">A high simulated chance of success is meaningful only if the probability and offered odds are real, independent and tested out of sample. Improve the model first; do not tune these sliders until the output looks profitable.</p>
 <p class="tiny">For correlated selections and baskets, the Python simulation engine requires a full joint outcome probability table. This browser tool intentionally models a single two-outcome ticket per round.</p>
@@ -82,7 +82,7 @@ function simulate(){
   let reached=0,ruined=0,pending=0,sum=0;
   const balances=[];
   for(let n=0;n<N;n++){
-    let bank=307174;
+    let bank=439674;
     for(let step=0;step<rounds&&bank>0&&bank<2500000;step++){
       const win=rng()<p;
       bank=win?Math.round(bank*odds):0;
@@ -98,7 +98,7 @@ function simulate(){
   el("good").style.width=rate(reached);el("bad").style.width=rate(ruined);el("alive").style.width=rate(pending);
   el("median").textContent=money(balances[Math.floor((N-1)/2)]);
   el("mean").textContent=money(Math.round(sum/N));
-  el("explain").textContent="From "+money(307174)+" to "+money(2500000)+". "+rounds+" maximum all-in rounds, imaginary win chance "+(p*100).toFixed(0)+"% and fictional gross payout "+odds.toFixed(2)+"×. These are synthetic assumptions, not inferred from actual sports data.";
+  el("explain").textContent="From "+money(439674)+" to "+money(2500000)+". "+rounds+" maximum all-in rounds, imaginary win chance "+(p*100).toFixed(0)+"% and fictional gross payout "+odds.toFixed(2)+"×. These are synthetic assumptions, not inferred from actual sports data.";
 }
 ["chance","odds","rounds"].forEach(id=>el(id).addEventListener("input",display));
 el("run").addEventListener("click",simulate);display();simulate();

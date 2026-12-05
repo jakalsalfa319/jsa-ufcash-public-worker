@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from scripts.uf1cash_status import summary, active_summary
+from scripts.uf1cash_status import summary, active_summary, reconciled_summary
 
 ROOT=Path(__file__).resolve().parents[1]
 FILES=['public/ufcash-r2000-allin-genesis.json','research/2026-11-21-qatar-reference-input.json','research/uf1cash-qatar-2026-11-21-evidence-v1.json']
@@ -84,7 +84,7 @@ class Uf1CashStatusTests(unittest.TestCase):
         self.assertEqual(current['prospectiveWallet']['committedZAR'],'500.00')
         self.assertEqual(current['prospectiveWallet']['validPreEventPaperSelections'],0)
         self.assertTrue(current['pastCardRecord']['liveChallengeBankrollAffected'])
-        self.assertEqual(current,json.loads((ROOT/'public/uf1cash-status.json').read_text(encoding='utf-8')))
+        self.assertEqual(current,json.loads((ROOT/'records/uf1cash/status-snapshot-v2-pending.json').read_text(encoding='utf-8')))
     def test_active_rollforward_cannot_credit_dispute(self):
         a,b,c=fixture()
         authorization=json.loads((ROOT/'records/uf1cash/wallet-rollover-authorization-v2.json').read_text(encoding='utf-8'))
@@ -94,6 +94,19 @@ class Uf1CashStatusTests(unittest.TestCase):
         d['reportedWinner']='Tallison Teixeira'
         with self.assertRaises(ValueError):
             active_summary(a,b,c,authorization)
+    def test_reconciled_current_wallet(self):
+        a,b,c=fixture()
+        auth=json.loads((ROOT/'records/uf1cash/wallet-rollover-authorization-v2.json').read_text())
+        settlement=json.loads((ROOT/'records/uf1cash/2026-12-05-qatar-settlement-v1.json').read_text())
+        current=reconciled_summary(a,b,c,auth,settlement)
+        self.assertEqual(current,json.loads((ROOT/'public/uf1cash-status.json').read_text()))
+        self.assertEqual(current['currentBalanceZAR'],'4396.74')
+        self.assertEqual(current['prospectiveWallet']['committedZAR'],'0.00')
+        self.assertEqual(current['prospectiveWallet']['validPreEventPaperSelections'],0)
+        self.assertEqual(reconciled_summary(a,b,c,auth,settlement),current)
+        settlement['grossCreditZAR']='2650.00'
+        with self.assertRaises(ValueError):
+            reconciled_summary(a,b,c,auth,settlement)
     def test_no_profitability_claim(self):
         x=summary(*fixture())
         self.assertIsNone(x['profitabilityClaim'])

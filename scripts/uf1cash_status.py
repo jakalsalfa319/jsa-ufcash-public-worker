@@ -177,17 +177,49 @@ def active_summary(genesis:dict, source:dict, review:dict, authorization:dict)->
     out['note']='Working virtual R3071.74 is user-adopted retrospective UFC Qatar basket arithmetic, not authenticated prospective betting profit. Three reported winners credited; disputed Teixeira hypothetical return not credited. Future valid paper trades start from current available balance.'
     return out
 
+
+def reconciled_summary(genesis, source, review, authorization, settlement):
+    """Replay one explicit historical paper settlement from immutable inputs."""
+    out=active_summary(genesis,source,review,authorization)
+    expected={'schema':'UF1CASH_RETROSPECTIVE_SETTLEMENT_V1','settlementId':'qatar-2026-11-21-teixeira-v1',
+       'eventId':'ufc-qatar-2026-11-21','selection':'Tallison Teixeira','result':'WIN',
+       'originalStakeZAR':'500.00','decimalOdds':'2.65','grossCreditZAR':'1325.00',
+       'priorAvailableZAR':'3071.74','settledAvailableZAR':'4396.74','realFundsZAR':'0.00',
+       'classification':'USER_AUTHORIZED_RETROSPECTIVE_PAPER_SETTLEMENT'}
+    if any(settlement.get(k)!=v for k,v in expected.items()):
+        raise ValueError('Unexpected historical settlement')
+    if len(set(settlement.get('supportingSources',[])))<3 or not settlement.get('conflictingSource'):
+        raise ValueError('Corroborating and conflicting evidence required')
+    pending=[x for x in out['pastCardRecord']['basket']['selections'] if x['scenarioResult']=='UNRESOLVED_DISPUTED']
+    if len(pending)!=1 or pending[0]['selection']!=settlement['selection'] or pending[0]['virtualStakeZAR']!='500.00' or str(pending[0]['americanOdds'])!='165':
+        raise ValueError('Historical leg mismatch')
+    gross=Decimal(settlement['originalStakeZAR'])*Decimal(settlement['decimalOdds'])
+    if gross!=Decimal(settlement['grossCreditZAR']) or Decimal(out['currentBalanceZAR'])+gross!=Decimal(settlement['settledAvailableZAR']):
+        raise ValueError('Settlement arithmetic mismatch')
+    out['ledgerRecordedOn']=settlement['recordedOnDate']
+    out['currentBalanceZAR']='4396.74'
+    out['currentVirtualPnLZAR']='2396.74'
+    out['prospectiveWallet'].update({'balanceAvailableZAR':'4396.74','committedZAR':'0.00','pendingOriginalStakeZAR':'0.00','possibleAdditionalDisputedPayoutZAR':'0.00','availableForNextQualifyingFullDeploymentZAR':'4396.74','status':'USER_ADOPTED_RETROSPECTIVE_BALANCE_SETTLED'})
+    out['pastCardRecord']['disputeStatus']='RESOLVED_FOR_PAPER_LEDGER_CONFLICT_RETAINED'
+    out['pastCardRecord']['resolvedHistoricalWinner']='Tallison Teixeira'
+    out['evidence']['settlementRecord']='records/uf1cash/2026-12-05-qatar-settlement-v1.json'
+    out['walletMovement'].update({'workingAvailableZAR':'4396.74','profitAgainstOpeningZAR':'2396.74','unsettledStakePreviouslyDebitedZAR':'0.00','settledHistoricalGrossCreditZAR':'1325.00'})
+    out['historicalSettlement']=settlement
+    out['note']="Working virtual R4396.74 includes the R1325.00 retrospectively reconciled Teixeira gross return. Original conflicting evidence and hypothetical scenarios are preserved; no authenticated pre-event betting profit or real funds."
+    return out
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo-root',type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
     root=a.repo_root
-    data=active_summary(*[json.loads((root/path).read_text(encoding='utf-8')) for path in
+    data=reconciled_summary(*[json.loads((root/path).read_text(encoding='utf-8')) for path in
       ('public/ufcash-r2000-allin-genesis.json',
        'research/2026-11-21-qatar-reference-input.json',
        'research/uf1cash-qatar-2026-11-21-evidence-v1.json',
-       'records/uf1cash/wallet-rollover-authorization-v2.json')])
+       'records/uf1cash/wallet-rollover-authorization-v2.json',
+       'records/uf1cash/2026-12-05-qatar-settlement-v1.json')])
     a.output.parent.mkdir(parents=True,exist_ok=True)
     with a.output.open('x',encoding='utf-8') as f:
         json.dump(data,f,indent=2,ensure_ascii=False,allow_nan=False)

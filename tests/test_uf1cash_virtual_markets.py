@@ -13,7 +13,7 @@ AFTER=datetime(2026,12,2,10,0,tzinfo=timezone.utc)
 
 def wallet_policy():
     return (
-       json.loads((ROOT/"public/uf1cash-status.json").read_text()),
+       json.loads((ROOT/"records/uf1cash/status-snapshot-v2-pending.json").read_text()),
        json.loads((ROOT/"records/uf1cash/challenge-policy-v3.json").read_text())
     )
 

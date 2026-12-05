@@ -19,7 +19,7 @@ class RadarTests(unittest.TestCase):
     def test_watch_five_sports_and_no_bets(self):
         r=overview(*fixtures(),at=NOW)
         self.assertEqual(tuple(r["sports"]),SPORTS)
-        self.assertEqual(r["workingAvailableVirtualZAR"],"3071.74")
+        self.assertEqual(r["workingAvailableVirtualZAR"],json.loads((BASE/"public/uf1cash-goal.json").read_text())["availableBalanceZAR"])
         self.assertEqual(r["validatedPreEventSelections"],0)
         self.assertEqual(r["realBetsPlaced"],0)
         self.assertTrue(r["noMarketQuoteOrPredictiveModelDataInWatchlist"])

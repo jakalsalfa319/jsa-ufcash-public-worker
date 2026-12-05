@@ -180,7 +180,15 @@ jobs:
           PY
       - name: Run repeatable synthetic all-in risk simulations, never alter wallet
         run: |
-          python -m scripts.uf1cash_simulation_lab --input research/uf1cash-synthetic-risk-scenarios-v1.json --wallet public/uf1cash-status.json --policy records/uf1cash/challenge-policy-v3.json --output results/virtual/uf1cash-synthetic-stress.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('research/uf1cash-synthetic-risk-scenarios-v1.json').read_text())
+          wallet=json.loads(Path('public/uf1cash-status.json').read_text())
+          data['startingBalanceZAR']=wallet['prospectiveWallet']['balanceAvailableZAR']
+          Path('/tmp/uf1cash-current-synthetic.json').write_text(json.dumps(data))
+          PY
+          python -m scripts.uf1cash_simulation_lab --input /tmp/uf1cash-current-synthetic.json --wallet public/uf1cash-status.json --policy records/uf1cash/challenge-policy-v3.json --output results/virtual/uf1cash-synthetic-stress.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -188,7 +196,7 @@ jobs:
           assert r['mode']=='SYNTHETIC_ONLY' and r['noAuthoritativeWalletMutation']
           assert r['trialCount']==20000 and r['noRealBets']
           assert r['reachedGoalCount']+r['ruinCount']+r['survivingBelowGoalCount']==20000
-          assert r['originalAvailableVirtualZAR']=='3071.74' and r['virtualGoalZAR']=='25000.00'
+          assert r['originalAvailableVirtualZAR']==json.loads(Path('public/uf1cash-status.json').read_text())['prospectiveWallet']['balanceAvailableZAR'] and r['virtualGoalZAR']=='25000.00'
           PY
       - name: Publish F1 research observation as ephemeral artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

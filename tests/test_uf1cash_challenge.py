@@ -11,7 +11,7 @@ BASE=Path(__file__).resolve().parents[1]
 NOW=datetime(2026,11,25,12,tzinfo=timezone.utc)
 
 def fixture():
-    return (json.loads((BASE/"public/uf1cash-status.json").read_text()),
+    return (json.loads((BASE/"records/uf1cash/status-snapshot-v2-pending.json").read_text()),
         json.loads((BASE/"records/uf1cash/challenge-policy-v3.json").read_text()))
 
 def candidate(eid="test-ufc-1",sport="UFC",with_quote=True):
@@ -106,7 +106,10 @@ class GoalRulesTests(unittest.TestCase):
         w,p=fixture();w=copy.deepcopy(w);w["prospectiveWallet"]["realFundsZAR"]="1.00"
         with self.assertRaisesRegex(ValueError,"top-ups"):status(w,p)
     def test_regenerated_snapshot_matches_public(self):
-        r=status(*fixture())
+        _,policy=fixture()
+        r=status(json.loads((BASE/"public/uf1cash-status.json").read_text()),policy)
+        self.assertEqual(r["availableBalanceZAR"],"4396.74")
+        self.assertEqual(r["lockedHistoricalPendingStakeZAR"],"0.00")
         actual=json.loads((BASE/"public/uf1cash-goal.json").read_text())
         self.assertEqual(r,actual)
 

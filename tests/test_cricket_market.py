@@ -26,7 +26,7 @@ def match():
 
 def ready():
     root=Path(__file__).resolve().parents[1]
-    return (json.loads((root/"public/uf1cash-status.json").read_text()),
+    return (json.loads((root/"records/uf1cash/status-snapshot-v2-pending.json").read_text()),
             json.loads((root/"records/uf1cash/challenge-policy-v3.json").read_text()))
 
 def paper(*candidates):
